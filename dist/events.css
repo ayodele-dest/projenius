@@ -102,3 +102,7 @@ footer>a:first-child{background-image:url('assets/figma-home/wordmark-footer.svg
   .event-closing{margin-top:16px;min-height:580px;background-position:58% center}
   footer>a:first-child{height:82px}
 }
+
+/* Brand typography: Outfit for display, DM Sans everywhere else */
+html,body,button,input,select,textarea,nav,.pill,.text-link,summary,footer{font-family:'DM Sans',Arial,sans-serif}
+h1,h2,h3,h4,h5,h6,.page-title,.event-strip span,.services-list summary,.project h3,.contact-email{font-family:'Outfit','DM Sans',Arial,sans-serif;font-style:normal}
