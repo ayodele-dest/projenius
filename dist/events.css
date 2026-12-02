@@ -106,3 +106,42 @@ footer>a:first-child{background-image:url('assets/figma-home/wordmark-footer.svg
 /* Brand typography: Outfit for display, DM Sans everywhere else */
 html,body,button,input,select,textarea,nav,.pill,.text-link,summary,footer{font-family:'DM Sans',Arial,sans-serif}
 h1,h2,h3,h4,h5,h6,.page-title,.event-strip span,.services-list summary,.project h3,.contact-email{font-family:'Outfit','DM Sans',Arial,sans-serif;font-style:normal}
+
+/* Homepage interaction and layout refinements */
+@keyframes hero-seal-spin{to{transform:rotate(360deg)}}
+.event-hero:before{animation:hero-seal-spin 24s linear infinite;transform-origin:50% 50%;will-change:transform}
+
+.studio-work .projects{display:flex;width:100%;max-width:none;flex-direction:column;align-items:stretch}
+.studio-work .project{display:block;width:100%;max-width:none;flex:0 0 auto}
+.studio-work .project .art{width:100%;max-width:none}
+
+.event-service-progress{position:relative;width:100%;height:5px;margin-top:48px;overflow:hidden;background:#e0e0e0}
+.event-service-progress i{display:block;width:83px;height:100%;background:#173328;transform:translate3d(0,0,0);transition:transform .12s linear;will-change:transform}
+.event-service-grid{display:flex;gap:64px;width:100%;padding-top:43px;overflow-x:auto;overflow-y:hidden;border:0;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-inline:contain}
+.event-service-grid::-webkit-scrollbar{display:none}
+.event-service-grid:before{display:none}
+.event-service-grid article,.event-service-grid article:nth-child(even){flex:0 0 min(588px,80vw);width:min(588px,80vw);border:0!important;scroll-snap-align:start}
+
+.event-process .process{display:flex;gap:16px;overflow:visible}
+.event-process .process article{flex:1 1 0;min-width:0;transition:flex-grow .5s cubic-bezier(.2,.7,.2,1),filter .35s ease}
+.event-process .process article:hover,.event-process .process article:focus-within{flex-grow:1.42}
+.event-process .process p{max-height:0;overflow:hidden;opacity:0;transform:translateY(10px);transition:max-height .45s ease,opacity .3s ease,transform .45s ease}
+.event-process .process article:hover p,.event-process .process article:focus-within p{max-height:90px;opacity:1;transform:translateY(0)}
+
+footer{width:100%}
+footer>a:first-child{justify-self:stretch;width:100%;height:auto;aspect-ratio:1312/194;background-position:center;background-size:100% 100%}
+
+@media(max-width:900px){
+  .event-service-grid{gap:36px}
+  .event-process .process article:hover,.event-process .process article:focus-within{flex-grow:1.25}
+}
+@media(max-width:600px){
+  .event-service-progress{margin-top:32px}
+  .event-service-grid{gap:20px;padding-top:32px}
+  .event-service-grid article,.event-service-grid article:nth-child(even){flex-basis:84vw;width:84vw}
+  .event-process .process{overflow-x:auto;scroll-snap-type:x mandatory}
+  .event-process .process article{flex:0 0 80vw;min-width:80vw}
+  .event-process .process article:hover,.event-process .process article:focus-within{flex-grow:0}
+  .event-process .process p{max-height:90px;opacity:1;transform:none}
+  footer>a:first-child{height:auto}
+}

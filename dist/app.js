@@ -79,6 +79,20 @@ work = function(){return `${head('Selected events','Memories,<br>made real.','A 
 const originalContact=contact;
 contact = function(){return originalContact().replace('Let’s build something.','Let’s create a memory.').replace('Tell us what you’re working on and where you need support.','Tell us about the occasion, the people and how you want the moment to feel.').replace('A big ambition.<br>A rough sketch.<br>A tricky brief.','A proposal.<br>A celebration.<br>A room full of meaning.').replace('Every project starts somewhere.<br>Let’s start with yours.','Every memorable event starts with a conversation.<br>Let’s start with yours.').replace('Project type *','Event type *').replace('<option>Arts & culture</option><option>Fashion</option><option>Events & experiences</option><option>Community</option><option>Corporate</option><option>Procurement</option><option>Something else</option>','<option>Proposal</option><option>Wedding</option><option>Celebration</option><option>Corporate event</option><option>Arts & culture</option><option>Something else</option>').replace('Services required','How can we help?').replace('<option>Help me work out what I need</option>Project management</option>Project execution</option>Procurement & sourcing</option>Operations & logistics</option>End-to-end support</option>','<option>Help me shape the event</option><option>Full-service planning</option><option>Creative direction</option><option>Production & coordination</option><option>Sourcing & styling</option><option>On-the-day management</option>').replace('What are you planning? *','Tell us about the moment *').replace('The idea, the objective, and where we can help.','The occasion, the people, the feeling and any details already in mind.').replace('Download project brief','Download event brief').replace('progenius-project-brief.txt','progenius-event-brief.txt');};
 const landingPage=home;
-home = function(){return landingPage().replace('<section class="section event-process">',`<section class="section event-services"><div class="event-heading"><h2>Everything the<br>moment needs.</h2><p>Creative thinking, careful planning and calm coordination—all held by one thoughtful team.</p></div><div class="event-service-grid">${capabilities.map((c,i)=>`<article><span>${String(i+1).padStart(2,'0')}</span><h3>${c[0]}</h3><strong>${c[1]}</strong><p>${c[2]}</p></article>`).join('')}</div></section><section class="section event-process">`);};
+home = function(){return landingPage().replace('<section class="section event-process">',`<section class="section event-services"><div class="event-heading"><h2>Everything the<br>moment needs.</h2><p>Creative thinking, careful planning and calm coordination—all held by one thoughtful team.</p></div><div class="event-service-progress" aria-hidden="true"><i></i></div><div class="event-service-grid">${capabilities.map((c,i)=>`<article><span>${String(i+1).padStart(2,'0')}</span><h3>${c[0]}</h3><strong>${c[1]}</strong><p>${c[2]}</p></article>`).join('')}</div></section><section class="section event-process">`);};
 services = home;
-const renderContent = render; render = () => { renderContent(); softenMarkup(); if(['home','services'].includes(location.hash.slice(1)||'home'))document.title='Events that become lifetime memories. — Progenius'; window.progeniusMotion?.(); }; window.addEventListener('hashchange',render);render();
+function setupServiceScroller(){
+  const scroller=document.querySelector('.event-service-grid');
+  const thumb=document.querySelector('.event-service-progress i');
+  if(!scroller||!thumb)return;
+  const update=()=>{
+    const max=Math.max(0,scroller.scrollWidth-scroller.clientWidth);
+    const ratio=max?scroller.scrollLeft/max:0;
+    const travel=Math.max(0,thumb.parentElement.clientWidth-thumb.offsetWidth);
+    thumb.style.transform=`translate3d(${ratio*travel}px,0,0)`;
+  };
+  scroller.addEventListener('scroll',update,{passive:true});
+  window.addEventListener('resize',update,{passive:true});
+  update();
+}
+const renderContent = render; render = () => { renderContent(); softenMarkup(); if(['home','services'].includes(location.hash.slice(1)||'home'))document.title='Events that become lifetime memories. — Progenius'; setupServiceScroller(); window.progeniusMotion?.(); }; window.addEventListener('hashchange',render);render();
