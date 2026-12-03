@@ -40,6 +40,32 @@ function blvckGallery() {
   <div class="booklet-grid">${pages.map(([file,title],i)=>`<a href="assets/blvck/${file}.png" target="_blank" rel="noopener" class="booklet-page"><img src="assets/blvck/${file}.png" width="595" height="842" loading="lazy" alt="${title} — original BLVCK exhibition programme page"><span><small>${String(i+1).padStart(2,'0')}</small>${title}<b aria-hidden="true">↗</b></span></a>`).join('')}</div>`;
 }
 
+function blvckEventStory() {
+  const photos = [
+    ['programme-pack.jpg','Programme booklets prepared for the exhibition',720,1280,'portrait'],
+    ['installation-prep.jpg','Preparing a sculptural installation before the exhibition',591,1280,'portrait'],
+    ['artist-awards.jpg','Framed recognition plaques prepared for participating artists',607,1080,'portrait'],
+    ['event-shirts.jpg','Project BLVCK event shirts prepared for the team',607,1080,'portrait'],
+    ['event-credentials.jpg','Event manager credentials and exhibition programme materials',607,1080,'portrait'],
+    ['venue-wayfinding.jpg','Project BLVCK wayfinding banner at the venue',607,1080,'portrait'],
+    ['venue-arrival.jpeg','Project BLVCK signage at Tropic Galleria',2160,3840,'portrait'],
+    ['exhibition-crowd.jpg','Guests documenting a work during the live exhibition',1152,2048,'portrait'],
+    ['event-team-portrait.jpg','A Project BLVCK team member in front of an exhibited artwork',960,1280,'portrait'],
+    ['event-team-candid.jpg','A candid moment with the Project BLVCK team',960,1280,'portrait'],
+    ['cultural-group.jpg','Artists and collaborators gathered in traditional dress',4032,3024,'wide']
+  ];
+  const campaign = [
+    ['artist-announcement-ara.jpg','Artist announcement for Ara Limits',1080,1350],
+    ['artist-announcement-priscilla.jpg','Artist announcement for Priscilla Onyima',1024,1280],
+    ['artist-announcement-precious.jpg','Artist announcement for Precious Longret',1024,1280]
+  ];
+  const figure = ([file,alt,w,h,kind='']) => `<figure class="${kind}"><a href="assets/blvck/event/${file}" target="_blank" rel="noopener"><img src="assets/blvck/event/${file}" width="${w}" height="${h}" loading="lazy" decoding="async" alt="${alt}"></a><figcaption>${alt}</figcaption></figure>`;
+  return `<div class="copy-grid"><h2>Making the<br>exhibition.</h2><div><p>From printed programmes and team credentials to venue wayfinding, artist recognition and the live gallery experience, the exhibition was built through a series of carefully coordinated details.</p><p>These photographs document the preparation, arrival and people surrounding Project BLVCK.</p></div></div>
+  <div class="blvck-event-gallery">${photos.map(figure).join('')}</div>
+  <div class="copy-grid"><h2>Artists in<br>the spotlight.</h2><div><p>The artist announcement series introduced participating creatives ahead of the exhibition and gave the campaign a recognisable visual language.</p></div></div>
+  <div class="blvck-campaign-grid">${campaign.map(figure).join('')}</div>`;
+}
+
 function blackCaseStudy(p) {
   return `${head(p.category, p.name, p.description)}
   <section class="section">
@@ -64,6 +90,7 @@ function blackCaseStudy(p) {
       <p>Progenius’ detailed responsibilities, execution process and project outcomes will be documented here once confirmed.</p>
       <div class="notice">The linked coverage was published ahead of the exhibition. It supports the announced programme, but does not verify final participation, attendance, delivery outcomes or Progenius’ scope of work.</div>
     </div></div>
+    ${blvckEventStory()}
     ${blvckGallery()}
     <p><a class="text-link" href="#projects/light-in-threads">Next project: LIGHT IN THREADS 2.0 ↗</a></p>
   </section>${closing()}`;
